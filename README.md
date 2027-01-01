@@ -1,11 +1,12 @@
 # Burger House
 
-Site de hamburgueria com cardápio online, carrinho e pedido pelo WhatsApp, refeito em **React + TypeScript + Vite**.
+Site de hamburgueria com cardápio online, sacola e pedido pelo WhatsApp, em **React + TypeScript + Vite**.
+
+Site no ar: https://devburguer-ebon.vercel.app
 
 ## Como rodar localmente
 
 ```bash
-cd devburguer
 npm install
 npm run dev
 ```
@@ -21,12 +22,13 @@ npm run preview
 
 ## O que tem no site
 
-- Visual vermelho, mostarda e creme.
-- Cardápio com 8 hambúrgueres e 2 bebidas, mesmos nomes, descrições e preços da versão atual.
-- Busca e filtro por categoria (Todos, Hambúrgueres, Bebidas).
-- Carrinho lateral com quantidades, total, nome, endereço, pagamento e observação.
+- Visual novo escuro com vermelho e mostarda: topbar escura com selo “Feito com React”, hero “Burger de verdade, sem frescura”, marquee vermelha e cards claros com tag.
+- Cardápio com 8 hambúrgueres e 2 bebidas, com nomes, descrições, preços e fotos.
+- Busca e filtro por categoria.
+- Banner de destaque, passos de como pedir e faixa de informações.
+- Sacola lateral com quantidades, total, nome, endereço, pagamento e observação, com toast ao adicionar item.
 - Pedido formatado para WhatsApp.
-- Horário Seg a Dom, das 18h às 22h, com status aberto/fechado.
+- Horário todos os dias, das 18h às 22h, com status aberto/fechado.
 - Endereço fictício: Av. Principal, 345 — Ribeirão Preto/SP.
 
 ## WhatsApp da loja
@@ -35,8 +37,8 @@ O número em `src/data/menu.ts` (`WHATSAPP_LOJA`) é de exemplo. Troque pelo nú
 
 ## Estrutura
 
-- `src/App.tsx` — página principal e estado do carrinho.
-- `src/components/` — cabeçalho, hero, cardápio, card de produto e carrinho.
+- `src/App.tsx` — página principal e estado da sacola.
+- `src/components/` — cabeçalho, hero, cardápio, card de produto e sacola.
 - `src/data/menu.ts` — cardápio, preços, horário e WhatsApp.
 - `assets/` — fotos dos produtos (copiadas para o build por `scripts/copy-assets.mjs`).
 - `devburguer.html` — versão HTML anterior, mantida como backup.
