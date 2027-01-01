@@ -5,6 +5,24 @@ import Hero from './components/Hero';
 import MenuSection from './components/MenuSection';
 import { CLOSE_HOUR, MENU, OPEN_HOUR, formatPrice } from './data/menu';
 
+const STEPS = [
+  {
+    n: '01',
+    t: 'Monte sua sacola',
+    d: 'Escolha burgers e bebidas no cardápio. O total é calculado automaticamente.',
+  },
+  {
+    n: '02',
+    t: 'A gente prepara na hora',
+    d: 'Seu burger só vai pra chapa quando o pedido chega. Nada de lanche esperando.',
+  },
+  {
+    n: '03',
+    t: 'Envie pelo WhatsApp',
+    d: 'Preencha nome e endereço, confira o total e envie. A taxa de entrega é combinada na conversa.',
+  },
+];
+
 export default function App() {
   const [cart, setCart] = useState<Record<string, number>>({});
   const [cartOpen, setCartOpen] = useState(false);
@@ -41,11 +59,12 @@ export default function App() {
   );
   const hour = new Date().getHours();
   const isOpen = hour >= OPEN_HOUR && hour < CLOSE_HOUR;
+  const destaque = MENU.find((item) => item.id === 'tudo') ?? MENU[0];
 
   function addToCart(id: string) {
     setCart((current) => ({ ...current, [id]: (current[id] ?? 0) + 1 }));
     const item = MENU.find((menuItem) => menuItem.id === id);
-    if (item) setNotice(`${item.name} adicionado ao carrinho`);
+    if (item) setNotice(`${item.name} na sacola`);
   }
 
   function changeQuantity(id: string, quantity: number) {
@@ -58,95 +77,122 @@ export default function App() {
   }
 
   return (
-    <>
+    <div>
       <Header cartCount={cartCount} onOpenCart={() => setCartOpen(true)} />
       <main>
         <Hero />
         <MenuSection cart={cart} onAdd={addToCart} />
 
-        <section className="section steps-section" id="como-pedir">
-          <div className="section-heading">
-            <p className="eyebrow">Como pedir</p>
-            <h2>
-              Pedir é <span className="highlight">fácil</span>
-            </h2>
-          </div>
-          <div className="steps-grid">
-            <article className="step">
-              <span className="step-number">01</span>
-              <h3>Escolha no cardápio</h3>
-              <p>Veja os hambúrgueres e bebidas e toque em adicionar.</p>
-            </article>
-            <article className="step">
-              <span className="step-number">02</span>
-              <h3>Monte o carrinho</h3>
-              <p>
-                Ajuste as quantidades, confira o total e preencha nome e
-                endereço de entrega.
-              </p>
-            </article>
-            <article className="step">
-              <span className="step-number">03</span>
-              <h3>Envie pelo WhatsApp</h3>
-              <p>
-                O pedido chega formatado na conversa da loja. É só confirmar e
-                aguardar.
-              </p>
-            </article>
+        <section id="destaque" style={{ paddingTop: 0 }}>
+          <div className="wrap">
+            <div className="combo">
+              <img src={destaque.image} alt={destaque.name} loading="lazy" />
+              <div className="combo-body">
+                <span className="kicker">★ Destaque da casa</span>
+                <h3 className="bebas">{destaque.name}</h3>
+                <p>{destaque.description}</p>
+                <div className="combo-price">
+                  <span className="now">{formatPrice(destaque.price)}</span>
+                  <button
+                    type="button"
+                    className="btn btn-red"
+                    onClick={() => addToCart(destaque.id)}
+                  >
+                    Quero esse
+                  </button>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
-        <section className="section visit-section" id="visite">
-          <article className="visit-card">
-            <h3>Passa aqui ou pede de casa</h3>
-            <p>
-              Estamos na <strong>Av. Principal, 345 — Ribeirão Preto/SP</strong>.
-              Retirada no balcão ou entrega pelo WhatsApp, todos os dias no
-              jantar.
-            </p>
-          </article>
-          <article className="visit-card">
-            <h3>Horário de funcionamento</h3>
-            <p>
-              Segunda a domingo, das 18h às 22h.{' '}
-              <strong className={isOpen ? 'open-text' : 'closed-text'}>
-                {isOpen ? 'Aberto agora.' : 'Fechado agora.'}
-              </strong>
-            </p>
-          </article>
+        <section id="como-funciona" style={{ paddingTop: 0 }}>
+          <div className="wrap">
+            <div className="sec-head">
+              <h2 className="bebas">
+                Como <em>funciona</em>
+              </h2>
+              <p>Do clique à primeira mordida em três passos, sem complicação.</p>
+            </div>
+            <div className="steps">
+              {STEPS.map((step) => (
+                <div className="step" key={step.n}>
+                  <div className="num bebas">{step.n}</div>
+                  <h3>{step.t}</h3>
+                  <p>{step.d}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="info-band" id="visite">
+          <div className="wrap info-grid">
+            <div>
+              <h3 className="bebas">
+                Onde <em>estamos</em>
+              </h3>
+              <p>
+                Av. Principal, 345
+                <br />
+                Ribeirão Preto/SP
+                <br />
+                Retirada no balcão ou entrega pelo WhatsApp.
+              </p>
+            </div>
+            <div>
+              <h3 className="bebas">Horários</h3>
+              <ul>
+                <li>
+                  <span>Segunda a domingo</span>
+                  <b>18h – 22h</b>
+                </li>
+                <li>
+                  <span>Agora</span>
+                  <b>{isOpen ? 'Aberto' : 'Fechado'}</b>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h3 className="bebas">
+                Peça <em>direto</em>
+              </h3>
+              <p>
+                Monte a sacola no cardápio e envie o pedido pelo WhatsApp.
+                Aceitamos Pix, cartão na entrega e dinheiro.
+              </p>
+            </div>
+          </div>
         </section>
       </main>
 
-      <footer className="site-footer">
-        <div>
-          <a className="brand footer-brand" href="#topo">
-            <span className="brand-mark">BH</span>
-            <span className="brand-name">
-              Burger <em>House</em>
-            </span>
-          </a>
-          <p>
-            Av. Principal, 345 — Ribeirão Preto – SP
-            <br />
-            Seg a Dom, das 18h às 22h
+      <footer>
+        <div className="wrap foot-in">
+          <div>
+            <div className="logo bebas">
+              <span className="mark">🍔</span>
+              BURGER<em>HOUSE</em>
+            </div>
+            <p style={{ marginTop: 10 }}>
+              Av. Principal, 345 — Ribeirão Preto/SP
+              <br />
+              Seg a Dom, das 18h às 22h
+            </p>
+          </div>
+          <p className="credit">
+            Site criado por <b>Alexandre</b>. © 2026 Alexandre.
           </p>
         </div>
-        <div className="footer-links">
-          <a href="#cardapio">Cardápio</a>
-          <a href="#como-pedir">Como pedir</a>
-          <a href="#visite">Visite</a>
-        </div>
-        <p className="credit">Site criado por Alexandre. © 2026 Alexandre.</p>
       </footer>
 
-      {cartCount > 0 && !cartOpen && (
+      {cartCount > 0 && !cartOpen && !notice && (
         <button
           type="button"
           className="floating-cart"
           onClick={() => setCartOpen(true)}
         >
           <span>
-            Ver carrinho ({cartCount} {cartCount === 1 ? 'item' : 'itens'})
+            Ver sacola ({cartCount} {cartCount === 1 ? 'item' : 'itens'})
           </span>
           <strong>{formatPrice(total)}</strong>
         </button>
@@ -161,11 +207,20 @@ export default function App() {
         onNotice={setNotice}
       />
 
-      {notice && (
-        <div className="toast" role="status">
-          {notice}
-        </div>
-      )}
-    </>
+      <div className={`toast${notice ? ' on' : ''}`} role="status">
+        <i>✓</i> {notice}
+        {notice && (
+          <button
+            type="button"
+            onClick={() => {
+              setNotice('');
+              setCartOpen(true);
+            }}
+          >
+            Ver sacola
+          </button>
+        )}
+      </div>
+    </div>
   );
 }

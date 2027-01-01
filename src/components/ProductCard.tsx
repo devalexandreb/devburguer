@@ -8,23 +8,23 @@ interface ProductCardProps {
 
 export default function ProductCard({ item, quantity, onAdd }: ProductCardProps) {
   return (
-    <article className="product-card">
-      <div className="product-image">
+    <article className="card">
+      <div className="photo">
         <img src={item.image} alt={item.name} loading="lazy" />
-        {item.badge && <span className="product-badge">{item.badge}</span>}
+        {item.badge && <span className="tag">{item.badge}</span>}
       </div>
-      <div className="product-body">
+      <div className="card-body">
         <h3>{item.name}</h3>
         <p>{item.description}</p>
-        <div className="product-foot">
-          <strong className="price">{formatPrice(item.price)}</strong>
+        <div className="card-foot">
+          <span className="price">{formatPrice(item.price)}</span>
           <button
             type="button"
-            className="add-button"
+            className={`add${quantity > 0 ? ' added' : ''}`}
             onClick={() => onAdd(item.id)}
-            aria-label={`Adicionar ${item.name} ao carrinho`}
+            aria-label={`Adicionar ${item.name} à sacola`}
           >
-            + Adicionar{quantity > 0 ? ` (${quantity})` : ''}
+            {quantity > 0 ? `✓ Na sacola (${quantity})` : '+ Adicionar'}
           </button>
         </div>
       </div>

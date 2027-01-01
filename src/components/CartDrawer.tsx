@@ -78,42 +78,43 @@ export default function CartDrawer({
   return (
     <>
       <div
-        className={`overlay${open ? ' show' : ''}`}
+        className={`overlay${open ? ' on' : ''}`}
         onClick={onClose}
         aria-hidden="true"
       />
       <aside
-        className={`drawer${open ? ' open' : ''}`}
-        aria-label="Carrinho de compras"
+        className={`drawer${open ? ' on' : ''}`}
+        aria-label="Sacola de pedidos"
         aria-hidden={!open}
       >
         <div className="drawer-head">
-          <h2>
-            Meu <span className="highlight">carrinho</span>
-          </h2>
-          <button type="button" className="icon-button" onClick={onClose} aria-label="Fechar carrinho">
-            ×
+          <h3 className="bebas">
+            Sua <em>sacola</em>
+          </h3>
+          <button type="button" className="close" onClick={onClose} aria-label="Fechar sacola">
+            ✕
           </button>
         </div>
 
-        <div className="drawer-body">
+        <div className="drawer-body"><div className="drawer-items">
           {entries.length === 0 ? (
-            <p className="empty-state">
-              Seu carrinho está vazio. Escolha algo gostoso no cardápio.
-            </p>
+            <div className="cart-empty">
+              <b>Sacola vazia 🍔</b>
+              Que tal um Hambúrguer Smash pra começar? É o mais pedido da casa.
+            </div>
           ) : (
-            <ul className="cart-list">
+            <>
               {entries.map((entry) => (
-                <li key={entry.id} className="cart-item">
+                <div key={entry.id} className="cart-item">
                   <img
                     src={MENU.find((item) => item.id === entry.id)?.image}
                     alt=""
                   />
-                  <div className="cart-item-info">
-                    <strong>{entry.name}</strong>
+                  <div className="meta">
+                    <b>{entry.name}</b>
                     <span>{formatPrice(entry.price * entry.quantity)}</span>
                   </div>
-                  <div className="quantity-controls">
+                  <div className="qty">
                     <button
                       type="button"
                       onClick={() => onChangeQuantity(entry.id, entry.quantity - 1)}
@@ -121,7 +122,7 @@ export default function CartDrawer({
                     >
                       −
                     </button>
-                    <span>{entry.quantity}</span>
+                    <b>{entry.quantity}</b>
                     <button
                       type="button"
                       onClick={() => onChangeQuantity(entry.id, entry.quantity + 1)}
@@ -130,11 +131,12 @@ export default function CartDrawer({
                       +
                     </button>
                   </div>
-                </li>
+                </div>
               ))}
-            </ul>
+            </>
           )}
 
+          </div>
           {entries.length > 0 && (
             <form className="checkout-form" onSubmit={handleCheckout} noValidate>
               <div className={`field${nameInvalid ? ' invalid' : ''}`}>
@@ -188,15 +190,17 @@ export default function CartDrawer({
                 />
               </div>
 
-              <div className="total-row">
-                <span>Total do pedido</span>
-                <strong>{formatPrice(total)}</strong>
+              <div className="totals">
+                <div className="grand">
+                  <span>Total</span>
+                  <span>{formatPrice(total)}</span>
+                </div>
               </div>
               <p className="fee-note">
                 Taxa de entrega combinada na conversa do WhatsApp.
               </p>
               <button type="submit" className="whatsapp-button">
-                Enviar pedido pelo WhatsApp
+                Fechar pedido pelo WhatsApp
               </button>
               <p className="preview-note">
                 Prévia: troque WHATSAPP_LOJA pelo número da loja para ativar.

@@ -5,22 +5,23 @@ interface HeaderProps {
 
 export default function Header({ cartCount, onOpenCart }: HeaderProps) {
   return (
-    <header className="site-header">
-      <a className="brand" href="#topo" aria-label="Burger House — início">
-        <span className="brand-mark">BH</span>
-        <span className="brand-name">
-          Burger <em>House</em>
-        </span>
-      </a>
-      <nav className="site-nav" aria-label="Navegação principal">
-        <a href="#cardapio">Cardápio</a>
-        <a href="#como-pedir">Como pedir</a>
-        <a href="#visite">Visite</a>
-      </nav>
-      <button type="button" className="cart-button" onClick={onOpenCart}>
-        Carrinho
-        {cartCount > 0 && <span className="cart-count">{cartCount}</span>}
-      </button>
+    <header className="topbar">
+      <div className="wrap topbar-in">
+        <a className="logo bebas" href="#inicio" aria-label="Burger House — início">
+          <span className="mark">🍔</span>
+          BURGER<em>HOUSE</em>
+        </a>
+        <span className="react-tag">Feito com React</span>
+        <nav className="nav" aria-label="Navegação principal">
+          <a href="#cardapio">Cardápio</a>
+          <a href="#destaque">Destaque</a>
+          <a href="#como-funciona">Como funciona</a>
+          <a href="#visite">Visite</a>
+        </nav>
+        <button type="button" className="cart-btn" onClick={onOpenCart} aria-label="Abrir sacola">
+          🛍️ Sacola <span className="cart-count">{cartCount}</span>
+        </button>
+      </div>
     </header>
   );
 }
