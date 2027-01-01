@@ -1,52 +1,44 @@
-# 🍔 DevBurguer
+# Burger House
 
-Cardápio online de hamburgueria criado para estudos de desenvolvimento web. O cliente navega pelo cardápio, monta o pedido no carrinho e finaliza enviando o pedido pelo WhatsApp.
+Site de hamburgueria com cardápio online, carrinho e pedido pelo WhatsApp, refeito em **React + TypeScript + Vite**.
 
-🔗 **Site no ar:** https://devburguer-ebon.vercel.app
-
-## ✨ Funcionalidades
-
-- Cardápio com hambúrgueres e bebidas
-- Carrinho de compras: adicionar, remover e ver o total
-- Modal de checkout com nome e endereço
-- Envio do pedido formatado pelo WhatsApp
-- Notificações visuais ao adicionar itens (Toastify)
-- Layout responsivo
-
-## 🛠️ Tecnologias
-
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-
-- HTML5
-- Tailwind CSS (via CDN)
-- JavaScript puro
-- Toastify JS (notificações)
-- Font Awesome (ícones)
-- Google Fonts (Roboto)
-
-## ▶️ Como rodar localmente
-
-É um site estático, sem build. Basta clonar e abrir o `index.html` no navegador:
+## Como rodar localmente
 
 ```bash
-git clone https://github.com/devalexandreb/devburguer.git
 cd devburguer
+npm install
+npm run dev
 ```
 
-Depois abra o arquivo `index.html` ou use uma extensão como o Live Server do VS Code.
+Depois abra o endereço que o Vite mostrar no terminal (normalmente `http://localhost:5173`).
 
-## 📁 Estrutura
+Para gerar a versão de produção localmente:
 
-```
-devburguer/
-├── index.html      # Página do cardápio
-├── script.js       # Carrinho, checkout e envio pelo WhatsApp
-├── assets/         # Imagens dos produtos
-└── styles/         # CSS (Tailwind)
+```bash
+npm run build
+npm run preview
 ```
 
-## 👨‍💻 Autor
+## O que tem no site
 
-**Alexandre** — [GitHub](https://github.com/devalexandreb)
+- Visual vermelho, mostarda e creme.
+- Cardápio com 8 hambúrgueres e 2 bebidas, mesmos nomes, descrições e preços da versão atual.
+- Busca e filtro por categoria (Todos, Hambúrgueres, Bebidas).
+- Carrinho lateral com quantidades, total, nome, endereço, pagamento e observação.
+- Pedido formatado para WhatsApp.
+- Horário Seg a Dom, das 18h às 22h, com status aberto/fechado.
+- Endereço fictício: Av. Principal, 345 — Ribeirão Preto/SP.
+
+## WhatsApp da loja
+
+O número em `src/data/menu.ts` (`WHATSAPP_LOJA`) é de exemplo. Troque pelo número real da loja, com DDI + DDD e só números, para ativar o envio.
+
+## Estrutura
+
+- `src/App.tsx` — página principal e estado do carrinho.
+- `src/components/` — cabeçalho, hero, cardápio, card de produto e carrinho.
+- `src/data/menu.ts` — cardápio, preços, horário e WhatsApp.
+- `assets/` — fotos dos produtos (copiadas para o build por `scripts/copy-assets.mjs`).
+- `devburguer.html` — versão HTML anterior, mantida como backup.
+
+Site criado por Alexandre. © 2026 Alexandre.
